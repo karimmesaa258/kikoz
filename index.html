@@ -203,6 +203,26 @@ html[dir="ltr"] .sizes{justify-content:flex-start}
   #shop .grid{grid-template-columns:repeat(5,1fr);gap:26px 18px}
 }
 
+/* ---- order form ---- */
+.order-body{padding:20px 16px 6px;overflow-y:auto;max-height:94vh;-webkit-overflow-scrolling:touch}
+.order-item{font-size:13px;color:#4a443c;margin:2px 0 4px;line-height:1.5}
+.order-item b{color:var(--ink)}
+.fl{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}
+.fi{display:block;width:100%;font-family:inherit;font-size:15px;line-height:1.4;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:2px;padding:10px 12px;min-height:44px;-webkit-appearance:none;appearance:none}
+select.fi{background-image:linear-gradient(45deg,transparent 49%,var(--muted) 50%),linear-gradient(-45deg,transparent 49%,var(--muted) 50%);background-size:6px 6px,6px 6px;background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-repeat:no-repeat;padding-inline-end:34px}
+html[dir="rtl"] select.fi{background-position:18px 50%,12px 50%}
+textarea.fi{resize:vertical;min-height:66px}
+.fi:focus{outline:2px solid rgba(217,112,42,.45);outline-offset:1px;border-color:var(--brand)}
+.fi.bad{border-color:#c4552e;background:#fff8f5}
+.f-row{display:flex;gap:10px}
+.f-col{flex:1 1 0;min-width:0}
+.fhint{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.ftotal{font-family:var(--lat);font-weight:700;font-size:15px;margin:16px 0 10px}
+.ftotal em{font-style:normal;font-weight:600;font-size:11px;color:var(--muted);letter-spacing:.03em}
+#order-send[disabled]{opacity:.45;cursor:not-allowed}
+.fmiss{font-size:11.5px;color:#a3401f;margin:8px 0 0;min-height:15px}
+.fcancel{display:block;width:100%;margin:8px 0 2px;background:none;border:0;color:var(--muted);font-family:inherit;font-size:12.5px;padding:9px;cursor:pointer;text-decoration:underline}
+
 </style>
 </head>
 <body>
@@ -536,8 +556,57 @@ html[dir="ltr"] .sizes{justify-content:flex-start}
       <p class="sheet-offers" id="sheet-offers"></p>
       <p class="label" data-i18n data-ar="المقاس" data-en="Size">Size</p>
       <div class="sizes" id="size-chips"></div>
-      <a class="btn btn-wa btn-block" id="sheet-cta" href="#" target="_blank" rel="noopener" data-i18n data-ar="اطلب على واتساب" data-en="Order on WhatsApp">Order on WhatsApp</a>
-      <p class="fine"><span data-i18n data-ar="هتفتحلك رسالة جاهزة فيها اللون والمقاس." data-en="Opens a ready message with the wash and the size.">Opens a ready message with the wash and the size.</span> <span data-i18n data-ar="وشحن القطعة الواحدة بيتحدد على واتساب." data-en="Single-pair delivery is sorted on WhatsApp.">Single-pair delivery is sorted on WhatsApp.</span></p>
+      <button class="btn btn-wa btn-block" id="sheet-cta" type="button" data-i18n data-ar="اطلب" data-en="Order">Order</button>
+      <p class="fine"><span data-i18n data-ar="بعد كده الاسم والعنوان والرقم، وبعدها بتفتح واتساب بالأوردر كامل." data-en="Next: your name, address and number. Then it opens WhatsApp with the whole order.">Next: your name, address and number. Then it opens WhatsApp with the whole order.</span> <span data-i18n data-ar="وشحن القطعة الواحدة بيتحدد على واتساب." data-en="Single-pair delivery is sorted on WhatsApp.">Single-pair delivery is sorted on WhatsApp.</span></p>
+    </div>
+  </div>
+</div>
+
+
+<div class="sheet order-sheet" id="order" hidden>
+  <div class="sheet-backdrop" data-order-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <button class="sheet-x" type="button" data-order-close aria-label="Close">×</button>
+    <div class="sheet-body order-body">
+      <h3 id="order-title" data-i18n data-ar="أوردر" data-en="Your order">Your order</h3>
+      <p class="order-item" id="order-item"></p>
+      <form id="order-form" novalidate>
+        <label class="fl" for="f-name" data-i18n data-ar="الاسم" data-en="Name">Name</label>
+        <input class="fi" id="f-name" name="name" type="text" autocomplete="name" dir="auto" required>
+
+        <div class="f-row">
+          <div class="f-col">
+            <label class="fl" for="f-qty" data-i18n data-ar="عدد القطع" data-en="Pairs">Pairs</label>
+            <input class="fi" id="f-qty" name="qty" type="number" inputmode="numeric" min="1" max="20" step="1" value="1" required>
+          </div>
+          <div class="f-col">
+            <label class="fl" for="f-size" data-i18n data-ar="المقاس" data-en="Size">Size</label>
+            <select class="fi" id="f-size" name="size" required></select>
+          </div>
+        </div>
+
+        <label class="fl" for="f-gov" data-i18n data-ar="المحافظة" data-en="Governorate">Governorate</label>
+        <select class="fi" id="f-gov" name="gov" required></select>
+        <div id="f-gov-other-wrap" hidden>
+          <label class="fl" for="f-gov-other" data-i18n data-ar="اسم المحافظة" data-en="Which governorate?">Which governorate?</label>
+          <input class="fi" id="f-gov-other" name="govother" type="text" dir="auto">
+        </div>
+
+        <label class="fl" for="f-addr" data-i18n data-ar="العنوان" data-en="Address">Address</label>
+        <textarea class="fi" id="f-addr" name="addr" rows="2" dir="auto" required></textarea>
+        <p class="fhint" data-i18n data-ar="العنوان بالتفصيل: الشارع، رقم العمارة، الدور، الشقة، وأقرب علامة." data-en="Full address: street, building number, floor, flat, and the nearest landmark.">Full address: street, building number, floor, flat, and the nearest landmark.</p>
+
+        <label class="fl" for="f-phone" data-i18n data-ar="رقم الموبايل" data-en="Mobile number">Mobile number</label>
+        <input class="fi" id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required>
+
+        <label class="fl" for="f-phone2" data-i18n data-ar="رقم تاني (اختياري)" data-en="Second number (optional)">Second number (optional)</label>
+        <input class="fi" id="f-phone2" name="phone2" type="tel" inputmode="numeric" autocomplete="tel">
+
+        <p class="ftotal" id="order-total"></p>
+        <button class="btn btn-wa btn-block" id="order-send" type="submit" disabled data-i18n data-ar="ابعت الأوردر على واتساب" data-en="Send the order on WhatsApp">Send the order on WhatsApp</button>
+        <p class="fmiss" id="order-miss"></p>
+        <button class="fcancel" type="button" data-order-close data-i18n data-ar="إلغاء" data-en="Cancel">Cancel</button>
+      </form>
     </div>
   </div>
 </div>
@@ -581,7 +650,8 @@ const T = {
     twoPairs: "قطعتين",
     bulkPairs: "4 أو أكتر",
     freeShip: "شحن مجاني من قطعتين وأكتر",
-    shipSingle: "شحن القطعة الواحدة بيتحدد على واتساب"
+    shipSingle: "شحن القطعة الواحدة بيتحدد على واتساب",
+    need: "اكتب الاسم والعنوان ورقم موبايل صح الأول."
   },
   en: {
     title: "KIKOZ DENIM — Wide-leg jeans",
@@ -597,7 +667,8 @@ const T = {
     twoPairs: "2 pairs",
     bulkPairs: "4+",
     freeShip: "free delivery from 2 pairs",
-    shipSingle: "single-pair delivery is sorted on WhatsApp"
+    shipSingle: "single-pair delivery is sorted on WhatsApp",
+    need: "Add your name, address and a valid mobile to send."
   }
 };
 
@@ -686,8 +757,7 @@ function renderSizes() {
 }
 
 function updateCta() {
-  const cta = $("#sheet-cta");
-  if (cta) cta.href = waHref(orderText());
+  updateOrder();
 }
 
 function fillSheet() {
@@ -748,8 +818,156 @@ function applyLang(l) {
   renderOffers();
   renderPrices();
   if (state.card) fillSheet();
+  if (!$("#order").hidden) {
+    const o = readOrder();
+    renderOrderItem();
+    fillSizes(o.size);
+    fillGov(o.gi);
+    updateOrder();
+  }
   renderSizes();
   updateCta();
+}
+
+
+/* ---------- order form ---------- */
+const order = { card: null, touched: false };
+
+const govList = () => lang === "ar" ? ["القاهرة", "الجيزة", "محافظة تانية"] : ["Cairo", "Giza", "Other"];
+const unitPrice = (card) => { const v = cardPrice(card); return v !== null ? v : CONFIG.prices.single; };
+const digits = (v) => (v || "").replace(/\D/g, "");
+const phoneOk = (d) => /^01[0125]\d{8}$/.test(d) || /^201[0125]\d{8}$/.test(d) || /^00201[0125]\d{8}$/.test(d);
+
+function orderTotal(qty, unit) {
+  const P = CONFIG.prices;
+  if (!qty || qty < 1) return 0;
+  if (qty === 1) return unit;
+  if (qty === 2) return P.two;
+  if (qty === 3) return P.two + unit;
+  return qty * P.bulkEach;
+}
+
+function readOrder() {
+  const qty = parseInt($("#f-qty").value, 10);
+  const gi = $("#f-gov").selectedIndex;
+  return {
+    name: $("#f-name").value.trim(),
+    qty: isNaN(qty) ? 0 : qty,
+    size: $("#f-size").value,
+    gi: gi < 0 ? 0 : gi,
+    govOther: $("#f-gov-other").value.trim(),
+    addr: $("#f-addr").value.trim(),
+    phone: digits($("#f-phone").value),
+    phone2: digits($("#f-phone2").value)
+  };
+}
+
+function orderValid(o) {
+  const govOk = o.gi !== 2 || o.govOther.length > 1;
+  return o.name.length >= 2 && o.qty >= 1 && o.qty <= 20 && !!o.size &&
+    govOk && o.addr.length >= 8 && phoneOk(o.phone) &&
+    (o.phone2 === "" || phoneOk(o.phone2));
+}
+
+function fillSizes(size) {
+  const sel = $("#f-size");
+  sel.innerHTML = '<option value="">' + (lang === "ar" ? "اختار المقاس" : "Pick a size") + "</option>" +
+    CONFIG.sizes.map((s) => '<option value="' + s + '">' + s + "</option>").join("");
+  sel.value = size ? String(size) : "";
+}
+
+function fillGov(idx) {
+  const g = $("#f-gov");
+  const list = govList();
+  g.innerHTML = list.map((v, i) => '<option value="' + i + '">' + v + "</option>").join("");
+  g.selectedIndex = Math.min(idx || 0, list.length - 1);
+}
+
+function renderOrderItem() {
+  const c = order.card;
+  if (!c) return;
+  const name = c.dataset[lang] || c.dataset.ar;
+  $("#order-item").innerHTML = "<b>" + name + "</b> · " + fmt(unitPrice(c)) + " " + cur() +
+    (lang === "ar" ? " للقطعة" : " each");
+}
+
+function updateOrder() {
+  if (!order.card) return;
+  const o = readOrder();
+  const total = orderTotal(o.qty, unitPrice(order.card));
+  const free = o.qty >= 2;
+  $("#order-total").innerHTML = (lang === "ar" ? "الإجمالي" : "Total") + ": <b>" + fmt(total) + " " + cur() +
+    "</b> <em>· " + (free ? (lang === "ar" ? "شحن مجاني" : "free delivery") : (lang === "ar" ? "الشحن بيتحدد على واتساب" : "delivery sorted on WhatsApp")) + "</em>";
+  $("#f-gov-other-wrap").hidden = o.gi !== 2;
+  const ok = orderValid(o);
+  $("#order-send").disabled = !ok;
+  $("#order-miss").textContent = (!ok && order.touched) ? T[lang].need : "";
+  [["#f-name", o.name.length >= 2], ["#f-addr", o.addr.length >= 8], ["#f-phone", phoneOk(o.phone)]]
+    .forEach(([sel, good]) => $(sel).classList.toggle("bad", order.touched && !good));
+  $("#f-phone2").classList.toggle("bad", o.phone2 !== "" && !phoneOk(o.phone2));
+  $("#f-gov-other").classList.toggle("bad", o.gi === 2 && order.touched && o.govOther.length <= 1);
+}
+
+function orderMessage() {
+  const o = readOrder();
+  const c = order.card;
+  const total = orderTotal(o.qty, unitPrice(c));
+  const name = c.dataset[lang] || c.dataset.ar;
+  const gov = o.gi === 2 ? (o.govOther || govList()[2]) : govList()[o.gi];
+  const free = o.qty >= 2;
+  if (lang === "ar") {
+    const q = o.qty === 1 ? "قطعة واحدة" : o.qty === 2 ? "قطعتين" : o.qty + " قطع";
+    return "أوردر جديد من الويب سايت\n\n" +
+      "المنتج: " + name + "\n" +
+      "المقاس: " + o.size + "\n" +
+      "العدد: " + q + "\n" +
+      "الإجمالي: " + fmt(total) + " " + cur() + (free ? " (شحن مجاني)" : " (الشحن بيتحدد على واتساب)") + "\n\n" +
+      "الاسم: " + o.name + "\n" +
+      "المحافظة: " + gov + "\n" +
+      "العنوان: " + o.addr + "\n" +
+      "الموبايل: " + o.phone + (o.phone2 ? "\nرقم تاني: " + o.phone2 : "");
+  }
+  const q = o.qty === 1 ? "1 pair" : o.qty + " pairs";
+  return "New order from the website\n\n" +
+    "Item: " + name + "\n" +
+    "Size: " + o.size + "\n" +
+    "Quantity: " + q + "\n" +
+    "Total: " + fmt(total) + " " + cur() + (free ? " (free delivery)" : " (delivery sorted on WhatsApp)") + "\n\n" +
+    "Name: " + o.name + "\n" +
+    "Governorate: " + gov + "\n" +
+    "Address: " + o.addr + "\n" +
+    "Mobile: " + o.phone + (o.phone2 ? "\nSecond number: " + o.phone2 : "");
+}
+
+function openOrder(card, size) {
+  if (!card) return;
+  order.card = card;
+  order.touched = false;
+  $("#sheet").hidden = true;
+  $("#order").hidden = false;
+  document.body.classList.add("no-scroll");
+  $("#f-name").value = "";
+  $("#f-addr").value = "";
+  $("#f-phone").value = "";
+  $("#f-phone2").value = "";
+  $("#f-gov-other").value = "";
+  $("#f-qty").value = "1";
+  fillSizes(size);
+  fillGov(0);
+  renderOrderItem();
+  updateOrder();
+  $(".order-body").scrollTop = 0;
+  $("#f-name").focus();
+}
+
+function closeOrder() {
+  $("#order").hidden = true;
+  $("#sheet").hidden = true;
+  document.body.classList.remove("no-scroll");
+  order.card = null;
+  $$(".card.is-flipped").forEach((c) => c.classList.remove("is-flipped"));
+  const first = $(".card-btn");
+  if (first) first.focus();
 }
 
 /* ---------- wiring ---------- */
@@ -768,8 +986,29 @@ $$(".card").forEach((card) => {
 });
 
 $$("[data-close]").forEach((el) => el.addEventListener("click", closeSheet));
+
+$("#sheet-cta").addEventListener("click", () => { if (state.card) openOrder(state.card, state.size); });
+$$("[data-order-close]").forEach((el) => el.addEventListener("click", closeOrder));
+$$("#order-form .fi").forEach((el) => {
+  el.addEventListener("input", () => {
+    if (el.id === "f-qty") el.value = digits(el.value).slice(0, 2);
+    if (el.id === "f-phone" || el.id === "f-phone2") el.value = digits(el.value).slice(0, 13);
+    updateOrder();
+  });
+  el.addEventListener("change", updateOrder);
+  el.addEventListener("blur", () => { order.touched = true; updateOrder(); });
+});
+$("#order-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const o = readOrder();
+  if (!orderValid(o)) { order.touched = true; updateOrder(); return; }
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(orderMessage()), "_blank", "noopener");
+});
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !$("#sheet").hidden) closeSheet();
+  if (e.key === "Escape") {
+    if (!$("#order").hidden) closeOrder();
+    else if (!$("#sheet").hidden) closeSheet();
+  }
 });
 $("#lang").addEventListener("click", () => applyLang(lang === "ar" ? "en" : "ar"));
 
