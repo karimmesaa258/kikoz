@@ -673,6 +673,13 @@ const CONFIG = {
     bulkEach: 650,    // سعر القطعة في عرض الـ 4 وأكتر
     bulkMin: 4,       // أقل عدد للعرض الكبير
     currency: { ar: "ج.م", en: "EGP" }
+  },
+
+  // إيميل الترحيب بعد الأوردر (EmailJS)
+  emailjs: {
+    publicKey: "mQ8gBCXeICSysP0x5",
+    serviceId: "service_9ckyu3e",
+    templateId: "template_rwnn3if"
   }
 };
 
@@ -1074,7 +1081,30 @@ $("#order-form").addEventListener("submit", (e) => {
   const o = readOrder();
   if (!orderValid(o)) { order.touched = true; updateOrder(); return; }
   window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(orderMessage()), "_blank", "noopener");
+  sendWelcomeEmail(o);
 });
+
+// رسالة الترحيب بتتبعت في الخلفية؛ لو فشلت الأوردر بيكمل على واتساب عادي
+function sendWelcomeEmail(o) {
+  const e = CONFIG.emailjs;
+  if (!e || !e.publicKey || !o.email) return;
+  const card = order.card;
+  const item = card ? (card.dataset[lang] || card.dataset.ar) : "";
+  fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: e.serviceId,
+      template_id: e.templateId,
+      user_id: e.publicKey,
+      template_params: {
+        to_email: o.email,
+        name: o.name.split(" ")[0],
+        item: item
+      }
+    })
+  }).catch(function () {});
+}
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (!$("#order").hidden) closeOrder();
