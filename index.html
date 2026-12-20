@@ -598,7 +598,7 @@ textarea.fi{resize:vertical;min-height:66px}
       <p class="label" data-i18n data-ar="المقاس" data-en="Size">Size</p>
       <div class="sizes" id="size-chips"></div>
       <button class="btn btn-wa btn-block" id="sheet-cta" type="button" data-i18n data-ar="اطلب" data-en="Order">Order</button>
-      <p class="fine"><span data-i18n data-ar="بعد كده الاسم والعنوان والرقم، وبعدها بتفتح واتساب بالأوردر كامل." data-en="Next: your name, address and number. Then it opens WhatsApp with the whole order.">Next: your name, address and number. Then it opens WhatsApp with the whole order.</span> <span data-i18n data-ar="وشحن القطعة الواحدة بيتحدد على واتساب." data-en="Single-pair delivery is sorted on WhatsApp.">Single-pair delivery is sorted on WhatsApp.</span></p>
+      <p class="fine"><span data-i18n data-ar="بعد كده الاسم والعنوان والرقم والإيميل، وبعدها بتفتح واتساب بالأوردر كامل." data-en="Next: your name, address, number and email. Then it opens WhatsApp with the whole order.">Next: your name, address and number. Then it opens WhatsApp with the whole order.</span> <span data-i18n data-ar="وشحن القطعة الواحدة بيتحدد على واتساب." data-en="Single-pair delivery is sorted on WhatsApp.">Single-pair delivery is sorted on WhatsApp.</span></p>
     </div>
   </div>
 </div>
@@ -642,6 +642,9 @@ textarea.fi{resize:vertical;min-height:66px}
 
         <label class="fl" for="f-phone2" data-i18n data-ar="رقم تاني (اختياري)" data-en="Second number (optional)">Second number (optional)</label>
         <input class="fi" id="f-phone2" name="phone2" type="tel" inputmode="numeric" autocomplete="tel">
+
+        <label class="fl" for="f-email" data-i18n data-ar="الإيميل" data-en="Email">Email</label>
+        <input class="fi" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@email.com" required>
 
         <p class="ftotal" id="order-total"></p>
         <button class="btn btn-wa btn-block" id="order-send" type="submit" disabled data-i18n data-ar="ابعت الأوردر على واتساب" data-en="Send the order on WhatsApp">Send the order on WhatsApp</button>
@@ -691,7 +694,7 @@ const T = {
     bulkPairs: "4 أو أكتر",
     freeShip: "شحن مجاني من قطعتين وأكتر",
     shipSingle: "شحن القطعة الواحدة بيتحدد على واتساب",
-    need: "اكتب الاسم والعنوان ورقم موبايل صح الأول."
+    need: "اكتب الاسم والعنوان ورقم موبايل وإيميل صح الأول."
   },
   en: {
     title: "KIKOZ DENIM — Wide-leg jeans",
@@ -708,7 +711,7 @@ const T = {
     bulkPairs: "4+",
     freeShip: "free delivery from 2 pairs",
     shipSingle: "single-pair delivery is sorted on WhatsApp",
-    need: "Add your name, address and a valid mobile to send."
+    need: "Add your name, address, a valid mobile and email to send."
   }
 };
 
@@ -899,6 +902,7 @@ const order = { card: null, touched: false };
 const govList = () => lang === "ar" ? ["القاهرة", "الجيزة", "محافظة تانية"] : ["Cairo", "Giza", "Other"];
 const unitPrice = (card) => { const v = cardPrice(card); return v !== null ? v : CONFIG.prices.single; };
 const digits = (v) => (v || "").replace(/\D/g, "");
+const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v || "");
 const phoneOk = (d) => /^01[0125]\d{8}$/.test(d) || /^201[0125]\d{8}$/.test(d) || /^00201[0125]\d{8}$/.test(d);
 
 function orderTotal(qty, unit) {
@@ -921,14 +925,15 @@ function readOrder() {
     govOther: $("#f-gov-other").value.trim(),
     addr: $("#f-addr").value.trim(),
     phone: digits($("#f-phone").value),
-    phone2: digits($("#f-phone2").value)
+    phone2: digits($("#f-phone2").value),
+    email: $("#f-email").value.trim()
   };
 }
 
 function orderValid(o) {
   const govOk = o.gi !== 2 || o.govOther.length > 1;
   return o.name.length >= 2 && o.qty >= 1 && o.qty <= 20 && !!o.size &&
-    govOk && o.addr.length >= 8 && phoneOk(o.phone) &&
+    govOk && o.addr.length >= 8 && phoneOk(o.phone) && emailOk(o.email) &&
     (o.phone2 === "" || phoneOk(o.phone2));
 }
 
@@ -965,7 +970,7 @@ function updateOrder() {
   const ok = orderValid(o);
   $("#order-send").disabled = !ok;
   $("#order-miss").textContent = (!ok && order.touched) ? T[lang].need : "";
-  [["#f-name", o.name.length >= 2], ["#f-addr", o.addr.length >= 8], ["#f-phone", phoneOk(o.phone)]]
+  [["#f-name", o.name.length >= 2], ["#f-addr", o.addr.length >= 8], ["#f-phone", phoneOk(o.phone)], ["#f-email", emailOk(o.email)]]
     .forEach(([sel, good]) => $(sel).classList.toggle("bad", order.touched && !good));
   $("#f-phone2").classList.toggle("bad", o.phone2 !== "" && !phoneOk(o.phone2));
   $("#f-gov-other").classList.toggle("bad", o.gi === 2 && order.touched && o.govOther.length <= 1);
@@ -988,7 +993,8 @@ function orderMessage() {
       "الاسم: " + o.name + "\n" +
       "المحافظة: " + gov + "\n" +
       "العنوان: " + o.addr + "\n" +
-      "الموبايل: " + o.phone + (o.phone2 ? "\nرقم تاني: " + o.phone2 : "");
+      "الموبايل: " + o.phone + (o.phone2 ? "\nرقم تاني: " + o.phone2 : "") +
+      (o.email ? "\nالإيميل: " + o.email : "");
   }
   const q = o.qty === 1 ? "1 pair" : o.qty + " pairs";
   return "New order from the website\n\n" +
@@ -999,7 +1005,8 @@ function orderMessage() {
     "Name: " + o.name + "\n" +
     "Governorate: " + gov + "\n" +
     "Address: " + o.addr + "\n" +
-    "Mobile: " + o.phone + (o.phone2 ? "\nSecond number: " + o.phone2 : "");
+    "Mobile: " + o.phone + (o.phone2 ? "\nSecond number: " + o.phone2 : "") +
+    (o.email ? "\nEmail: " + o.email : "");
 }
 
 function openOrder(card, size) {
@@ -1013,6 +1020,7 @@ function openOrder(card, size) {
   $("#f-addr").value = "";
   $("#f-phone").value = "";
   $("#f-phone2").value = "";
+  $("#f-email").value = "";
   $("#f-gov-other").value = "";
   $("#f-qty").value = "1";
   fillSizes(size);
