@@ -158,6 +158,44 @@ html[lang="en"] .sheet-en{display:none}
 .sizes button{min-width:54px;padding:11px 0;border:1px solid var(--line);background:#fff;border-radius:2px;font-family:var(--lat);font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
 .sizes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .fine{font-size:11px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.45}
+/* ---------- هات مقاسك (fit finder) ---------- */
+.fit{margin-top:26px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:3px;text-align:start}
+.fit-h{font-size:17px;font-weight:800;margin:0 0 5px}
+.fit-sub{font-size:13px;color:#5d564d;margin:0 0 16px;font-weight:300}
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fit-f{display:block;font-size:12px;color:#5d564d}
+.fit-f span{display:block;margin-bottom:5px}
+.fit-f input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:2px;background:var(--paper);font-family:var(--lat);font-size:15px;color:var(--ink);-moz-appearance:textfield}
+.fit-f input::-webkit-outer-spin-button,.fit-f input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fit-f input:focus{outline:none;border-color:var(--ink);background:#fff}
+.fit-f.wide{grid-column:1/-1}
+#fit-go{margin-top:14px}
+.fit-err{font-size:12px;color:#B3261E;margin-top:10px;line-height:1.5}
+.fit-out{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.fit-big{display:flex;align-items:baseline;gap:10px;font-size:13px;color:#5d564d}
+.fit-big b{font-family:var(--lat);font-size:42px;line-height:1;font-weight:700;color:var(--ink)}
+.fit-note{font-size:13px;color:#3d382f;margin-top:10px;line-height:1.6}
+.fit-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.fit-shot{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--paper-2)}
+.fit-shot img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.fit-shot b{position:absolute;inset-inline:0;bottom:0;background:rgba(18,16,14,.84);color:#fff;font-family:var(--lat);font-size:10.5px;font-weight:600;letter-spacing:.03em;text-align:center;padding:5px 2px;white-space:nowrap}
+.btn[hidden]{display:none}
+.fit-cap{font-size:11px;color:var(--muted);margin-top:7px;text-align:center}
+.fit-scale{display:grid;gap:4px;margin-top:16px}
+.fit-row{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid transparent;border-radius:2px}
+.fit-row.on{border-color:var(--ink);background:var(--paper-2)}
+.fit-fig{width:46px;flex:0 0 46px;display:flex;align-items:flex-end;justify-content:center}
+.fit-row .sz{font-family:var(--lat);font-weight:700;font-size:14px;width:24px;flex:0 0 24px}
+.fit-row .rg{font-size:11.5px;color:#6b6459;flex:1;white-space:nowrap}
+.fit-row .wrd{font-size:11.5px;color:#6b6459;white-space:nowrap}
+.fit-row.on .wrd{color:var(--ink);font-weight:700}
+.fit-fine{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.55}
+#fit-wa{margin-top:12px}
+.tryon-slot{margin-top:10px}
+.sheet-fit{margin:12px 0 6px;font-size:12px;color:var(--muted);text-align:center}
+.sheet-fit a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(min-width:560px){.fit-grid{grid-template-columns:repeat(3,1fr)}}
+
 @keyframes up{from{transform:translateY(26px);opacity:.5}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
@@ -644,7 +682,30 @@ textarea.fi{resize:vertical;min-height:66px}
     <p class="size-line"><span dir="ltr">30 · 32 · 34 · 36 · 38</span></p>
     <p data-i18n data-ar="مقاس واحد للولاد والبنات، من 30 لـ 38." data-en="One unisex run, 30 to 38.">One unisex run, 30 to 38.</p>
     <p data-i18n data-ar="لو محتار بين مقاسين، ابعتلنا على واتساب وهنساعدك تختار." data-en="Between two sizes? Message us on WhatsApp and we'll help you pick.">Between two sizes? Message us on WhatsApp and we'll help you pick.</p>
-    <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener" data-i18n data-ar="اطلب على واتساب" data-en="Order on WhatsApp">Order on WhatsApp</a>
+    <div class="fit" id="fit">
+      <h3 class="fit-h" data-i18n data-ar="هات مقاسك" data-en="Find your size">هات مقاسك</h3>
+      <p class="fit-sub" data-i18n data-ar="اكتب طولك ووزنك، ونقولك المقاس من اللي عندنا فعلاً." data-en="Your height and weight, and we name the size we actually stock.">اكتب طولك ووزنك، ونقولك المقاس من اللي عندنا فعلاً.</p>
+      <div class="fit-grid">
+        <label class="fit-f" for="fit-h"><span data-i18n data-ar="الطول (سم)" data-en="Height (cm)">الطول (سم)</span>
+          <input id="fit-h" type="number" inputmode="numeric" min="140" max="210" step="1" placeholder="175"></label>
+        <label class="fit-f" for="fit-w"><span data-i18n data-ar="الوزن (كجم)" data-en="Weight (kg)">الوزن (كجم)</span>
+          <input id="fit-w" type="number" inputmode="numeric" min="35" max="160" step="1" placeholder="75"></label>
+        <label class="fit-f wide" for="fit-waist"><span data-i18n data-ar="محيط الوسط (سم) — لو معاك شريط قياس" data-en="Waist (cm) — if you have a tape">محيط الوسط (سم) — لو معاك شريط قياس</span>
+          <input id="fit-waist" type="number" inputmode="numeric" min="55" max="140" step="1" placeholder="—"></label>
+      </div>
+      <button class="btn btn-solid btn-block" id="fit-go" type="button" data-i18n data-ar="هات مقاسي" data-en="Show my size">هات مقاسي</button>
+      <p class="fit-err" id="fit-err" hidden></p>
+      <div class="fit-out" id="fit-out" hidden>
+        <p class="fit-big"><span data-i18n data-ar="مقاسك" data-en="Your size">مقاسك</span> <b id="fit-size">—</b></p>
+        <p class="fit-note" id="fit-note"></p>
+        <div class="fit-shots" id="fit-shots"></div>
+        <p class="fit-cap" id="fit-cap"></p>
+        <div class="fit-scale" id="fit-scale"></div>
+        <p class="fit-fine" id="fit-fine"></p>
+        <a class="btn btn-wa btn-block" id="fit-wa" href="#" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+    <a class="btn btn-wa wa-link" id="sizes-wa" href="#" target="_blank" rel="noopener" data-i18n data-ar="اطلب على واتساب" data-en="Order on WhatsApp">Order on WhatsApp</a>
   </div>
 </section>
 
@@ -670,6 +731,8 @@ textarea.fi{resize:vertical;min-height:66px}
     <div class="sheet-media">
       <img id="sheet-img" alt="" width="820" height="1025">
     </div>
+    <!-- try-on mount: a virtual try-on renders here later (photo in, trousers on, size out). Kept empty and hidden on purpose: no button until the feature exists. -->
+    <div id="tryon-slot" class="tryon-slot" hidden></div>
     <div class="sheet-body">
         <div class="sheet-thumbs" id="sheet-thumbs" hidden></div>
       <h3 id="sheet-title">—</h3>
@@ -678,6 +741,7 @@ textarea.fi{resize:vertical;min-height:66px}
       <p class="sheet-offers" id="sheet-offers"></p>
       <p class="label" data-i18n data-ar="المقاس" data-en="Size">Size</p>
       <div class="sizes" id="size-chips"></div>
+      <p class="sheet-fit"><a id="sheet-fit-link" href="#fit" data-i18n data-ar="مش متأكد من المقاس؟ هات مقاسك" data-en="Not sure of your size? Find it">مش متأكد من المقاس؟ هات مقاسك</a></p>
       <button class="btn btn-wa btn-block" id="sheet-cta" type="button" data-i18n data-ar="اطلب" data-en="Order">Order</button>
       <p class="fine"><span data-i18n data-ar="بعد كده الاسم والعنوان والرقم والإيميل، وبعدها بتفتح واتساب بالأوردر كامل." data-en="Next: your name, address, number and email. Then it opens WhatsApp with the whole order.">Next: your name, address and number. Then it opens WhatsApp with the whole order.</span> <span data-i18n data-ar="وشحن القطعة الواحدة بيتحدد على واتساب." data-en="Single-pair delivery is sorted on WhatsApp.">Single-pair delivery is sorted on WhatsApp.</span></p>
     </div>
@@ -989,6 +1053,7 @@ function applyLang(l) {
     updateOrder();
   }
   renderSizes();
+  renderFitOut();
   updateCta();
 }
 
@@ -1203,6 +1268,214 @@ document.addEventListener("keydown", (e) => {
   }
 });
 $("#lang").addEventListener("click", () => applyLang(lang === "ar" ? "en" : "ar"));
+
+/* ---------- هات مقاسك: حاسبة المقاس من الطول والوزن ---------- */
+const FIT_SIZES = [
+  { size: 30, lo: 76, hi: 79 },
+  { size: 32, lo: 81, hi: 84 },
+  { size: 34, lo: 86, hi: 89 },
+  { size: 36, lo: 91, hi: 94 },
+  { size: 38, lo: 96, hi: 101 }
+];
+const FIT_T = {
+  ar: {
+    need: "اكتب الطول والوزن الأول: الطول من 140 لـ 210، والوزن من 35 لـ 160.",
+    est: "ده تقدير من طولك ووزنك. لو معاك شريط قياس اكتب الوسط بالسنتيمتر ويطلع أدق.",
+    fromWaist: "حسبناها من الوسط اللي كتبته.",
+    ladder: "البنطلون واسع، فلو بين مقاسين: خد الأصغر لو بتحب يقع على الوسط، والأكبر لو بتحب فاضي.",
+    betweenA: "أنت بين مقاس ",
+    betweenB: " ومقاس ",
+    betweenC: ": خد الأصغر لو بتحب يقع على الوسط، والأكبر لو بتحب فاضي.",
+    small: "أصغر مقاس عندنا 30، فهيقع فاضي شوية.",
+    big: "أكبر مقاس عندنا 38.",
+    yourSize: "مقاسك",
+    cap: "قطن واسع — نفس المقاس على الأربع غسلات",
+    fine: "المقاسات اللي عندنا فعلاً: 30 · 32 · 34 · 36 · 38، والرقم ده بوصة الوسط (30 = 76 سم). الرسم توضيحي: العرض بيتبع المقاس والطول بيتبع طولك، ومش ضمان إنه يطلع مظبوط 100%. لو مش متأكد ابعتلنا على واتساب.",
+    cta: "اطلب مقاس",
+    ctaEnd: "على واتساب",
+    wa: "أهلا كيكوز دينيم، عايز أطلب مقاس ",
+    loose: "واسع", trueFit: "مظبوط", snug: "ضيق شوية",
+    cm: "سم"
+  },
+  en: {
+    need: "Add height and weight first: height 140 to 210, weight 35 to 160.",
+    est: "This is an estimate from your height and weight. If you have a tape, add your waist in cm for a closer call.",
+    fromWaist: "Worked out from the waist you entered.",
+    ladder: "The leg is wide, so between two sizes take the smaller if you want it to sit on the waist, the larger if you want it roomy.",
+    betweenA: "You sit between ",
+    betweenB: " and ",
+    betweenC: ": take the smaller to sit on the waist, the larger for room.",
+    small: "30 is our smallest, so it will sit roomy.",
+    big: "38 is our largest.",
+    yourSize: "Your size",
+    cap: "Cotton wide — same size across the four washes",
+    fine: "What we actually stock: 30 · 32 · 34 · 36 · 38, and the number is the waist in inches (30 = 76 cm). The drawing is a guide: width follows the size and height follows yours, and it is not a promise of a perfect fit. Unsure? Message us on WhatsApp.",
+    cta: "Order size",
+    ctaEnd: "on WhatsApp",
+    wa: "Hi KIKOZ DENIM, I'd like to order size ",
+    loose: "loose", trueFit: "true", snug: "snug",
+    cm: "cm"
+  }
+};
+
+let fitState = null;
+let fitShotsBuilt = false;
+
+function fitWord(cm, s) {
+  const t = FIT_T[lang];
+  if (cm >= s.lo - 2 && cm <= s.hi + 2) return t.trueFit;
+  return cm < s.lo - 2 ? t.loose : t.snug;
+}
+
+function fitFigSVG(waistCm, hPx, on) {
+  const hip = 15 + (waistCm - 74) * 0.42;
+  const gap = Math.max(2, hip * 0.1);
+  const legW = (hip - gap) / 2;
+  const x0 = 30 - hip / 2;
+  const fill = on ? "#fff" : "#EFEAE1";
+  const stroke = on ? "#12100E" : "#8A8178";
+  const top = 6, waistH = 9, bottom = 104;
+  const legY = top + waistH;
+  return '<svg viewBox="0 0 60 110" width="' + Math.round(hPx * 60 / 110) + '" height="' + Math.round(hPx) +
+    '" aria-hidden="true"><g fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6">' +
+    '<rect x="' + x0.toFixed(1) + '" y="' + top + '" width="' + hip.toFixed(1) + '" height="' + waistH + '"/>' +
+    '<rect x="' + x0.toFixed(1) + '" y="' + legY + '" width="' + legW.toFixed(1) + '" height="' + (bottom - legY) + '"/>' +
+    '<rect x="' + (x0 + legW + gap).toFixed(1) + '" y="' + legY + '" width="' + legW.toFixed(1) + '" height="' + (bottom - legY) + '"/>' +
+    '</g></svg>';
+}
+
+function buildFitShots() {
+  const box = $("#fit-shots");
+  if (!box || fitShotsBuilt) return;
+  box.innerHTML = "";
+  $$('.card[data-wash^="cotton"]').forEach(function (card) {
+    const im = $(".card-front", card);
+    if (!im) return;
+    const fig = document.createElement("div");
+    fig.className = "fit-shot";
+    const pic = document.createElement("img");
+    pic.src = im.src;
+    pic.alt = card.dataset[lang] || card.dataset.ar;
+    pic.loading = "lazy";
+    pic.decoding = "async";
+    const tag = document.createElement("b");
+    fig.appendChild(pic);
+    fig.appendChild(tag);
+    box.appendChild(fig);
+  });
+  fitShotsBuilt = true;
+}
+
+function renderFitOut() {
+  const out = $("#fit-out");
+  if (!out) return;
+  if (!fitState) {
+    out.hidden = true;
+    const g = $("#sizes-wa");
+    if (g) g.hidden = false;
+    return;
+  }
+  const t = FIT_T[lang];
+  const s = fitState.size;
+  const inRun = fitState.cm >= 76 && fitState.cm <= 101;
+  const pickWord = inRun ? t.trueFit : fitWord(fitState.cm, { lo: 0, hi: 9999 });
+  out.hidden = false;
+  const genCta = $("#sizes-wa");
+  if (genCta) genCta.hidden = true;
+  $("#fit-size").textContent = s;
+  const notes = [fitState.est ? t.est : t.fromWaist];
+  if (fitState.cm < 76) notes.push(t.small);
+  if (fitState.cm > 101) notes.push(t.big);
+  notes.push(fitState.between
+    ? t.betweenA + fitState.between[0] + t.betweenB + fitState.between[1] + t.betweenC
+    : t.ladder);
+  $("#fit-note").textContent = notes.join(" ");
+  buildFitShots();
+  const word = pickWord;
+  $$("#fit-shots .fit-shot b").forEach(function (b) {
+    b.textContent = s + " · " + word;
+  });
+  $("#fit-cap").textContent = t.cap;
+  const hPx = Math.max(34, Math.min(56, 34 + (fitState.h - 150) * 0.44));
+  $("#fit-scale").innerHTML = FIT_SIZES.map(function (x) {
+    const on = x.size === s;
+    return '<div class="fit-row' + (on ? " on" : "") + '">' +
+      '<span class="fit-fig">' + fitFigSVG((x.lo + x.hi) / 2, hPx, on) + "</span>" +
+      '<span class="sz">' + x.size + "</span>" +
+      '<span class="rg">' + x.lo + " – " + x.hi + " " + t.cm + "</span>" +
+      '<span class="wrd">' + (on ? pickWord : fitWord(fitState.cm, x)) + "</span>" +
+      "</div>";
+  }).join("");
+  $("#fit-fine").textContent = t.fine;
+  const wa = $("#fit-wa");
+  wa.textContent = t.cta + " " + s + " " + t.ctaEnd;
+  wa.href = waHref(t.wa + s);
+}
+
+function fitGo() {
+  const hEl = $("#fit-h"), wEl = $("#fit-w"), waEl = $("#fit-waist"), err = $("#fit-err");
+  const h = parseInt(hEl.value, 10), w = parseInt(wEl.value, 10), wa = parseInt(waEl.value, 10);
+  const waOk = waEl.value.trim() === "" || (wa >= 55 && wa <= 140);
+  if (!(h >= 140 && h <= 210) || !(w >= 35 && w <= 160) || !waOk) {
+    fitState = null;
+    $("#fit-out").hidden = true;
+    err.textContent = FIT_T[lang].need;
+    err.hidden = false;
+    return;
+  }
+  err.hidden = true;
+  const est = waEl.value.trim() === "";
+  const cm = est ? (0.5 * w + 48 - 0.25 * (h - 175)) : wa;
+  let pick = null;
+  FIT_SIZES.forEach(function (x) { if (cm >= x.lo && cm <= x.hi) pick = x; });
+  if (!pick) {
+    const ranked = FIT_SIZES.slice().sort(function (a, b) {
+      return Math.abs((a.lo + a.hi) / 2 - cm) - Math.abs((b.lo + b.hi) / 2 - cm);
+    });
+    const d0 = Math.abs((ranked[0].lo + ranked[0].hi) / 2 - cm);
+    const d1 = Math.abs((ranked[1].lo + ranked[1].hi) / 2 - cm);
+    if (Math.abs(d0 - d1) < 0.8) {
+      const bigger = ranked[0].size > ranked[1].size ? ranked[0] : ranked[1];
+      const smaller = ranked[0].size > ranked[1].size ? ranked[1] : ranked[0];
+      pick = h >= 182 ? bigger : (h <= 168 ? smaller : ranked[0]);
+    } else {
+      pick = ranked[0];
+    }
+  }
+  let between = null;
+  if (pick) {
+    const dLo = Math.abs(cm - pick.lo), dHi = Math.abs(cm - pick.hi);
+    const has = function (size) { return FIT_SIZES.some(function (x) { return x.size === size; }); };
+    if (dLo <= 2 && has(pick.size - 2)) between = [pick.size - 2, pick.size];
+    else if (dHi <= 2 && has(pick.size + 2)) between = [pick.size, pick.size + 2];
+  }
+  fitState = { h: h, w: w, cm: cm, est: est, size: pick.size, between: between };
+  renderFitOut();
+  const out = $("#fit-out");
+  if (out.getBoundingClientRect().top > window.innerHeight - 120) {
+    out.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+(function wireFit() {
+  const go = $("#fit-go");
+  if (!go) return;
+  go.addEventListener("click", fitGo);
+  ["#fit-h", "#fit-w", "#fit-waist"].forEach(function (sel) {
+    const el = $(sel);
+    if (el) el.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); fitGo(); } });
+  });
+  const link = $("#sheet-fit-link");
+  if (link) link.addEventListener("click", function (e) {
+    e.preventDefault();
+    closeSheet();
+    const box = $("#fit");
+    if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    const first = $("#fit-h");
+    if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 420);
+  });
+})();
+
 
 applyLang(lang);
 
