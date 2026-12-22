@@ -971,7 +971,10 @@ const CONFIG = {
   emailjs: {
     publicKey: "mQ8gBCXeICSysP0x5",
     serviceId: "service_9ckyu3e",
-    templateId: "template_rwnn3if"
+    templateId: "template_rwnn3if",
+    // نسخة الأوردر بتوصل لصاحب المتجر على إيميله مباشرة
+    ownerTemplateId: "template_6gvc2sn",
+    ownerEmail: "karimmesa20022@gmail.com"
   }
 };
 
@@ -1390,23 +1393,39 @@ $("#order-form").addEventListener("submit", (e) => {
 // رسالة الترحيب بتتبعت في الخلفية؛ لو فشلت الأوردر بيكمل على واتساب عادي
 function sendWelcomeEmail(o) {
   const e = CONFIG.emailjs;
-  if (!e || !e.publicKey || !o.email) return;
+  if (!e || !e.publicKey) return;
   const card = order.card;
   const item = card ? (card.dataset[lang] || card.dataset.ar) : "";
-  fetch("https://api.emailjs.com/api/v1.0/email/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      service_id: e.serviceId,
+  const post = function (payload) {
+    payload.service_id = e.serviceId;
+    payload.user_id = e.publicKey;
+    return fetch("https://api.emailjs.com/api/v1.0/email/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).catch(function () {});
+  };
+  // 1) رسالة تأكيد للعميل على الإيميل اللي كتبه
+  if (o.email) {
+    post({
       template_id: e.templateId,
-      user_id: e.publicKey,
-      template_params: {
-        to_email: o.email,
-        name: o.name.split(" ")[0],
-        item: item
-      }
-    })
-  }).catch(function () {});
+      template_params: { to_email: o.email, name: o.name.split(" ")[0], item: item }
+    });
+  }
+  // 2) نسخة الأوردر لصاحب المتجر، بنفس البيانات
+  if (e.ownerTemplateId && e.ownerEmail) {
+    const total = orderTotal(o.qty, unitPrice(card), cardTwo(card));
+    const gov = o.gi === 2 ? (o.govOther || govList()[2]) : govList()[o.gi];
+    const summary = item + " · " +
+      (lang === "ar" ? "مقاس " : "size ") + o.size + " · " +
+      (lang === "ar" ? (o.qty === 1 ? "قطعة واحدة" : o.qty === 2 ? "قطعتين" : o.qty + " قطع") : o.qty + " pcs") + " · " +
+      fmt(total) + " " + cur() + " · " +
+      o.name + " · " + o.phone + " · " + gov;
+    post({
+      template_id: e.ownerTemplateId,
+      template_params: { to_email: e.ownerEmail, name: o.name.split(" ")[0], item: summary }
+    });
+  }
 }
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
