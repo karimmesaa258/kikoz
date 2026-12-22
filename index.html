@@ -159,7 +159,7 @@ html[lang="en"] .sheet-en{display:none}
 .sizes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .fine{font-size:11px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.45}
 /* ---------- هات مقاسك (fit finder) ---------- */
-.fit{margin-top:26px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:3px;text-align:start}
+.fit{margin-top:26px;scroll-margin-top:78px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:3px;text-align:start}
 .fit-h{font-size:17px;font-weight:800;margin:0 0 5px}
 .fit-sub{font-size:13px;color:#5d564d;margin:0 0 16px;font-weight:300}
 .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1470,9 +1470,9 @@ function fitGo() {
     e.preventDefault();
     closeSheet();
     const box = $("#fit");
-    if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (box) box.scrollIntoView({ block: "start" });
     const first = $("#fit-h");
-    if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 420);
+    if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 300);
   });
 })();
 
