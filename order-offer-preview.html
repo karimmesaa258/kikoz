@@ -1678,5 +1678,55 @@ applyLang(lang);
     <span data-i18n data-ar="اطلب على واتساب" data-en="Order">اطلب على واتساب</span>
   </a>
 </nav>
+
+<script>
+/* ---------- preview guard: this page must never send a real order ---------- */
+(function () {
+  try { CONFIG.whatsapp = "000000000000"; } catch (e) {}
+  try { window.waHref = function () { return "#"; }; } catch (e) {}
+  try { window.sendWelcomeEmail = function () {}; } catch (e) {}
+  var isAr = true;
+  try { isAr = (document.documentElement.lang || "ar").indexOf("ar") === 0; } catch (e) {}
+  function note() {
+    var n = document.getElementById("pv-note");
+    if (!n) {
+      n = document.createElement("p");
+      n.id = "pv-note";
+      n.setAttribute("dir", "auto");
+      n.style.cssText = "position:fixed;left:12px;right:12px;bottom:78px;z-index:99999;margin:0;" +
+        "padding:11px 14px;border-radius:8px;background:#241713;color:#f2eee7;border:1px solid rgba(242,238,231,.18);" +
+        "font:600 13px/1.5 system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 8px 26px rgba(0,0,0,.45)";
+      document.body.appendChild(n);
+    }
+    n.textContent = isAr
+      ? "دي صفحة معاينة بس — مفيش أوردر بيتبعت ومفيش رسالة بتوصل على واتساب."
+      : "This is a preview only — no order is sent and nothing reaches WhatsApp.";
+    clearTimeout(n._t);
+    n._t = setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 7000);
+  }
+  function neutraliseLinks() {
+    var all = document.querySelectorAll('a[href^="https://wa.me/"], a[href^="http://wa.me/"], a.wa-link');
+    for (var i = 0; i < all.length; i++) { all[i].setAttribute("href", "#"); }
+  }
+  neutraliseLinks();
+  try {
+    var _applyLang = window.applyLang;
+    if (typeof _applyLang === "function") {
+      window.applyLang = function (l) { _applyLang(l); neutraliseLinks(); };
+    }
+  } catch (e) {}
+  document.addEventListener("submit", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    note();
+  }, true);
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href^='https://wa.me/'], a[href^='http://wa.me/'], a.wa-link") : null;
+    if (a) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); note(); }
+  }, true);
+  window.__previewGuard = true;
+})();
+</script>
 </body>
 </html>
