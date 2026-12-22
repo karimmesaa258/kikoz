@@ -1219,15 +1219,16 @@ function orderTotal(qty, unit, two) {
   const t2 = two || P.two;
   if (!qty || qty < 1) return 0;
   if (qty === 1) return unit;
-  if (qty === 2) return t2;
+  if (qty === 2) return Math.min(t2, P.two);
   if (qty === 3) return t2 + unit;
-  if (qty === 4) return P.four;
+  if (qty === 4) return Math.min(qty * P.bulkEach, P.four);
   return qty * P.bulkEach;
 }
 
-function bundleOffer(qty) {
-  if (qty === 2) return { ar: "عرض قطعتين", en: "2-piece offer" };
-  if (qty === 4) return { ar: "عرض 4 قطع", en: "4-piece offer" };
+function bundleOffer(qty, two) {
+  const P = CONFIG.prices;
+  if (qty === 2) return P.two <= (two || P.two) ? { ar: "عرض قطعتين", en: "2-piece offer" } : null;
+  if (qty === 4) return P.four <= qty * P.bulkEach ? { ar: "عرض 4 قطع", en: "4-piece offer" } : null;
   return null;
 }
 
@@ -1281,7 +1282,7 @@ function updateOrder() {
   const o = readOrder();
   const total = orderTotal(o.qty, unitPrice(order.card), cardTwo(order.card));
   const free = o.qty >= 2;
-  const off = bundleOffer(o.qty);
+  const off = bundleOffer(o.qty, cardTwo(order.card));
   $("#order-total").innerHTML = (lang === "ar" ? "الإجمالي" : "Total") + ": <b>" + fmt(total) + " " + cur() +
     "</b> <em>· " + (off ? off[lang] + " · " : "") + (free ? (lang === "ar" ? "شحن مجاني" : "free delivery") : (lang === "ar" ? "الشحن بيتحدد على واتساب" : "delivery sorted on WhatsApp")) + "</em>";
   $("#f-gov-other-wrap").hidden = o.gi !== 2;
@@ -1303,7 +1304,7 @@ function orderMessage() {
   const free = o.qty >= 2;
   if (lang === "ar") {
     const q = o.qty === 1 ? "قطعة واحدة" : o.qty === 2 ? "قطعتين" : o.qty + " قطع";
-    const off = bundleOffer(o.qty);
+    const off = bundleOffer(o.qty, cardTwo(c));
     return "أوردر جديد من الويب سايت\n\n" +
       "المنتج: " + name + "\n" +
       "المقاس: " + o.size + "\n" +
@@ -1317,7 +1318,7 @@ function orderMessage() {
       (o.email ? "\nالإيميل: " + o.email : "");
   }
   const q = o.qty === 1 ? "1 pair" : o.qty + " pairs";
-  const off = bundleOffer(o.qty);
+  const off = bundleOffer(o.qty, cardTwo(c));
   return "New order from the website\n\n" +
     "Item: " + name + "\n" +
     "Size: " + o.size + "\n" +
