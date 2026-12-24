@@ -496,7 +496,7 @@ select.fi{background-image:linear-gradient(45deg,transparent 49%,rgba(242,238,23
           </span>
         </button>
       </article>
-      <article class="card" data-wash="washedblack" data-ar="أسود مغسول" data-en="Washed Black" data-alt="Wide-leg jeans in Washed Black, product shot" data-price="850">
+      <article class="card" data-wash="washedblack" data-ar="أسود مغسول" data-en="Washed Black" data-alt="Wide-leg jeans in Washed Black, product shot" data-price="820">
         <button class="card-btn" type="button">
           <span class="card-img">
             <span class="card-flip">
@@ -802,7 +802,7 @@ select.fi{background-image:linear-gradient(45deg,transparent 49%,rgba(242,238,23
           </span>
         </button>
       </article>
-      <article class="card" data-wash="cottonblack" data-ar="قطن واسع أسود" data-en="Cotton Wide Black" data-alt="Wide cotton trousers in black, product shot" data-price="650" data-two="1300">
+      <article class="card" data-wash="cottonblack" data-ar="قطن واسع أسود" data-en="Cotton Wide Black" data-alt="Wide cotton trousers in black, product shot" data-price="600" data-two="1300">
         <button class="card-btn" type="button">
           <span class="card-img">
             <span class="card-flip">
@@ -961,7 +961,7 @@ const CONFIG = {
   // الأسعار
   prices: {
     single: 750,      // القطعة الواحدة
-    two: 1500,        // اتنين
+    two: 1300,        // اتنين
     bulkEach: 650,    // سعر القطعة في عرض الـ 4 وأكتر
     bulkMin: 4,       // أقل عدد للعرض الكبير
     currency: { ar: "ج.م", en: "EGP" }
@@ -1222,9 +1222,9 @@ function orderTotal(qty, unit, two) {
   const t2 = two || P.two;
   if (!qty || qty < 1) return 0;
   if (qty === 1) return unit;
-  if (qty === 2) return t2;
-  if (qty === 3) return t2 + unit;
-  return qty * P.bulkEach;
+  if (qty === 2) return Math.min(t2, unit * 2);
+  if (qty === 3) return Math.min(t2, unit * 2) + unit;
+  return qty * Math.min(P.bulkEach, unit);
 }
 
 function readOrder() {
