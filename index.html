@@ -431,8 +431,31 @@ select.fi{background-image:linear-gradient(45deg,transparent 49%,rgba(242,238,23
   .card-order{font-size:12px;padding:7px 18px}
 }
 
+
+/* ---- hero v3: model leads, copy sits on the image ---- */
+.hero{position:relative;display:flex;align-items:flex-end;aspect-ratio:4/5;height:auto;min-height:0;max-height:none;background:#0E0D0B;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;z-index:-2}
+.hero-scrim{display:block;position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(to top,rgba(10,9,7,.94) 0%,rgba(10,9,7,.82) 18%,rgba(10,9,7,.42) 42%,rgba(10,9,7,.06) 66%,rgba(10,9,7,.22) 100%)}
+.hero-copy{color:#F7F4ED;padding-block:30px 34px;max-width:640px}
+.hero-copy .eyebrow{color:rgba(247,244,237,.72)}
+.hero h1{color:#fff;font-size:clamp(27px,7.4vw,42px);max-width:15ch;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.hero .sub{color:rgba(247,244,237,.86)}
+.hero-btn{background:#F2EEE7;color:#12100E;border-color:#F2EEE7;font-weight:800}
+.hero picture{display:contents}
+@media(min-width:900px){
+  .hero{display:flex;aspect-ratio:auto;height:min(86vh,760px);min-height:600px;padding:0}
+  .hero-img{object-position:50% 50%}
+  .hero-scrim{background:linear-gradient(to right,rgba(247,244,237,.55) 0%,rgba(247,244,237,.18) 26%,rgba(247,244,237,0) 46%)}
+  .hero-copy{margin-inline-start:0;margin-inline-end:auto;max-width:600px;padding-block:0 70px;color:#12100E}
+  .hero-copy .eyebrow{color:rgba(18,16,14,.55);font-size:11px}
+  .hero h1{font-size:clamp(34px,3.6vw,54px);max-width:16ch;color:#12100E;text-shadow:none}
+  .hero .sub{font-size:16px;max-width:32ch;color:rgba(18,16,14,.72)}
+  .hero-btn{background:#12100E;color:#F7F4ED;border-color:#12100E}
+}
 </style>
-<link rel="preload" as="image" href="full-cea3ba5b.webp" fetchpriority="high">
+<link rel="preload" as="image" href="hero-model.webp" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" href="hero-wide.webp" media="(min-width:900px)" fetchpriority="high">
 </head>
 <body>
 
@@ -462,7 +485,7 @@ select.fi{background-image:linear-gradient(45deg,transparent 49%,rgba(242,238,23
 <main id="top">
 
 <section class="hero">
-  <img class="hero-img" id="hero-img" alt="" width="820" height="1025" fetchpriority="high" decoding="async">
+  <picture><source media="(min-width:900px)" srcset="hero-wide.webp"><img class="hero-img" id="hero-img" src="hero-model.webp" alt="Model wearing KIKOZ wide-leg jeans in Mid Blue" width="1200" height="1500" fetchpriority="high" decoding="async"></picture>
   <div class="hero-scrim"></div>
   <div class="wrap hero-copy">
     <p class="eyebrow">KIKOZ DENIM</p>
@@ -1651,9 +1674,6 @@ function fitGo() {
 
 /* ---------- v2: hero photo + quick order on every card ---------- */
 (function restyle() {
-  const heroImg = $("#hero-img");
-  const sand = $('.card[data-wash="cottonsand"] .card-front');
-  if (heroImg && sand) { heroImg.src = sand.dataset.full || sand.src; }
   $$(".card").forEach(function (card) {
     if ($(".card-order", card)) return;
     const b = document.createElement("button");
