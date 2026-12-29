@@ -453,9 +453,14 @@ select.fi{background-image:linear-gradient(45deg,transparent 49%,rgba(242,238,23
   .hero .sub{font-size:16px;max-width:32ch;color:rgba(18,16,14,.72)}
   .hero-btn{background:#12100E;color:#F7F4ED;border-color:#12100E}
 }
+
+/* ---- sheet photo: show the whole garment, never clip the hem ---- */
+#sheet .sheet-panel{height:min(92vh,780px)}
+#sheet .sheet-media{flex:1 1 0;min-height:0}
+#sheet .sheet-media img{height:100%;object-fit:contain;object-position:50% 50%}
 </style>
-<link rel="preload" as="image" href="hero-model.webp" media="(max-width:899px)" fetchpriority="high">
-<link rel="preload" as="image" href="hero-wide.webp" media="(min-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="hero-washed-model.webp" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" href="hero-washed-wide.webp" media="(min-width:900px)" fetchpriority="high">
 </head>
 <body>
 
@@ -485,7 +490,7 @@ select.fi{background-image:linear-gradient(45deg,transparent 49%,rgba(242,238,23
 <main id="top">
 
 <section class="hero">
-  <picture><source media="(min-width:900px)" srcset="hero-wide.webp"><img class="hero-img" id="hero-img" src="hero-model.webp" alt="Model wearing KIKOZ wide-leg jeans in Mid Blue" width="1200" height="1500" fetchpriority="high" decoding="async"></picture>
+  <picture><source media="(min-width:900px)" srcset="hero-washed-wide.webp"><img class="hero-img" id="hero-img" src="hero-washed-model.webp" alt="Model wearing KIKOZ wide-leg jeans in Washed Black" width="1200" height="1500" fetchpriority="high" decoding="async"></picture>
   <div class="hero-scrim"></div>
   <div class="wrap hero-copy">
     <p class="eyebrow">KIKOZ DENIM</p>
