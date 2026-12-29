@@ -570,7 +570,7 @@ select.fi{background-image:linear-gradient(45deg,transparent 49%,rgba(242,238,23
           </span>
         </button>
       </article>
-      <article class="card" data-wash="cottonblack" data-ar="قطن واسع أسود" data-en="Cotton Wide Black" data-alt="Wide cotton trousers in black, product shot" data-price="650" data-two="1300" data-shots="card-9f8b4734.webp|Back view">
+      <article class="card" data-flat="1" data-wash="cottonblack" data-ar="قطن واسع أسود" data-en="Cotton Wide Black" data-alt="Wide cotton trousers in black, product shot" data-price="650" data-two="1300" data-shots="card-9f8b4734.webp|Back view">
         <button class="card-btn" type="button">
           <span class="card-img">
             <span class="card-flip">
@@ -894,6 +894,7 @@ function fillSheet() {
   const cardImg = state.card ? state.card.querySelector("img") : null;
   const front = d.img || (cardImg ? (cardImg.dataset.full || cardImg.src) : "");
   img.src = front;
+  img.style.objectFit = d.flat ? "contain" : "";
   img.alt = d.alt || (cardImg ? cardImg.alt : "");
   const box = $("#sheet-thumbs");
   const shots = [{ src: front, alt: img.alt }];
