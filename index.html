@@ -689,7 +689,7 @@ select.fi{background-image:linear-gradient(45deg,transparent 49%,rgba(242,238,23
       <div class="sizes" id="size-chips"></div>
       <p class="sheet-fit"><a id="sheet-fit-link" href="#fit" data-i18n data-ar="مش متأكد من المقاس؟ هات مقاسك" data-en="Not sure of your size? Find it">مش متأكد من المقاس؟ هات مقاسك</a></p>
       <button class="btn btn-wa btn-block" id="sheet-cta" type="button" data-i18n data-ar="اطلب" data-en="Order">Order</button>
-      <p class="fine"><span data-i18n data-ar="بعد كده الاسم والعنوان والرقم والإيميل، وبعدها بتفتح واتساب بالأوردر كامل." data-en="Next: your name, address, number and email. Then it opens WhatsApp with the whole order.">Next: your name, address and number. Then it opens WhatsApp with the whole order.</span> <span data-i18n data-ar="وشحن القطعة الواحدة بيتحدد على واتساب." data-en="Single-pair delivery is sorted on WhatsApp.">Single-pair delivery is sorted on WhatsApp.</span></p>
+      <p class="fine"><span data-i18n data-ar="بعد كده الاسم والعنوان والرقم والإيميل، وبعدها بتفتح واتساب بالأوردر كامل." data-en="Next: your name, address, number and email. Then it opens WhatsApp with the whole order.">Next: your name, address and number. Then it opens WhatsApp with the whole order.</span> <span data-i18n data-ar="وأول أوردر الشحن مجاني." data-en="Your first order ships free.">Your first order ships free.</span></p>
     </div>
   </div>
 </div>
@@ -778,8 +778,8 @@ const T = {
     size: "مقاس",
     noSize: "وعايز أعرف المقاسات المتاحة",
     dash: "—",
-                            freeShip: "شحن مجاني من قطعتين وأكتر",
-    shipSingle: "شحن القطعة الواحدة بيتحدد على واتساب",
+                            freeShip: "شحن مجاني على أول أوردر",
+    shipSingle: "بعد كده الشحن بيتحدد على واتساب",
     need: "اكتب الاسم والعنوان ورقم موبايل وإيميل صح الأول."
   },
   en: {
@@ -789,8 +789,8 @@ const T = {
     size: "size",
     noSize: "which sizes do you have?",
     dash: "-",
-                            freeShip: "free delivery from 2 pairs",
-    shipSingle: "single-pair delivery is sorted on WhatsApp",
+                            freeShip: "free delivery on your first order",
+    shipSingle: "after that, delivery is sorted on WhatsApp",
     need: "Add your name, address, a valid mobile and email to send."
   }
 };
@@ -997,10 +997,9 @@ function renderOrderItem() {
 function updateOrder() {
   if (!order.card) return;
   const o = readOrder();
-  const free = o.qty >= 2;
-  $("#order-total").textContent = free
-    ? (lang === "ar" ? "شحن مجاني" : "free delivery")
-    : (lang === "ar" ? "الشحن بيتحدد على واتساب" : "delivery sorted on WhatsApp");
+  $("#order-total").textContent = lang === "ar"
+    ? "شحن مجاني على أول أوردر"
+    : "free delivery on your first order";
   $("#f-gov-other-wrap").hidden = o.gi !== 2;
   const ok = orderValid(o);
   $("#order-send").disabled = !ok;
@@ -1016,14 +1015,13 @@ function orderMessage() {
   const c = order.card;
   const name = c.dataset[lang] || c.dataset.ar;
   const gov = o.gi === 2 ? (o.govOther || govList()[2]) : govList()[o.gi];
-  const free = o.qty >= 2;
   if (lang === "ar") {
     const q = o.qty === 1 ? "قطعة واحدة" : o.qty === 2 ? "قطعتين" : o.qty + " قطع";
     return "أوردر جديد من الويب سايت\n\n" +
       "المنتج: " + name + "\n" +
       "المقاس: " + o.size + "\n" +
       "العدد: " + q + "\n" +
-      (free ? "شحن مجاني\n\n" : "الشحن بيتحدد على واتساب\n\n") +
+      "الشحن: مجاني على أول أوردر\n\n" +
       "الاسم: " + o.name + "\n" +
       "المحافظة: " + gov + "\n" +
       "العنوان: " + o.addr + "\n" +
@@ -1035,7 +1033,7 @@ function orderMessage() {
     "Item: " + name + "\n" +
     "Size: " + o.size + "\n" +
     "Quantity: " + q + "\n" +
-    (free ? "Free delivery\n\n" : "Delivery sorted on WhatsApp\n\n") +
+    "Delivery: free on your first order\n\n" +
     "Name: " + o.name + "\n" +
     "Governorate: " + gov + "\n" +
     "Address: " + o.addr + "\n" +
