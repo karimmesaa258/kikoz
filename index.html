@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KIKOZ DENIM — Wide-leg jeans</title>
-<meta name="description" content="Wide-leg jeans and wide cotton trousers in seven colours. Sizes 30–38, order on WhatsApp.">
+<meta name="description" content="Wide-leg jeans in four denim washes. Sizes 30–38, order on WhatsApp.">
 <meta name="theme-color" content="#12100E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KIKOZ DENIM — Wide-leg jeans">
-<meta property="og:description" content="One wide fit in seven colours, denim and cotton. Sizes 30–38, one unisex run. Order on WhatsApp.">
+<meta property="og:description" content="One wide fit in four denim washes. Sizes 30–38, one unisex run. Order on WhatsApp.">
 <meta property="og:image" content="https://karimmesaa258.github.io/kikoz/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -250,8 +250,11 @@ html[dir="ltr"] .sizes{justify-content:flex-start}
 }
 
 /* ---- one shop grid for every pair ---- */
+@media(min-width:900px) and (max-width:1079px){
+  #shop .grid{grid-template-columns:repeat(4,1fr);gap:26px 18px}
+}
 @media(min-width:1080px){
-  #shop .grid{grid-template-columns:repeat(5,1fr);gap:26px 18px}
+  #shop .grid{grid-template-columns:repeat(4,1fr);gap:26px 18px}
 }
 
 /* ---- order form ---- */
@@ -494,7 +497,7 @@ select.fi{background-image:linear-gradient(45deg,transparent 49%,rgba(242,238,23
   <div class="wrap hero-copy">
     <p class="eyebrow">KIKOZ DENIM</p>
     <h1 data-i18n data-ar="واسع، مريح، وبيقع صح على الكوتشي." data-en="Wide, easy, and it breaks right on the sneaker.">واسع، مريح، وبيقع صح على الكوتشي.</h1>
-    <p class="sub"><span data-i18n data-ar="قصّة واسعة واحدة، سبع ألوان، دنيم وقطن. للولد والبنات، من 30 لـ 38." data-en="One wide fit. Seven colours, denim and cotton. One unisex run, 30 to 38.">قصّة واسعة واحدة، سبع ألوان، دنيم وقطن. للولد والبنات، من 30 لـ 38.</span></p>
+    <p class="sub"><span data-i18n data-ar="قصّة واسعة واحدة، أربع غسلات دنيم. للولد والبنات، من 30 لـ 38." data-en="One wide fit. Four denim washes. One unisex run, 30 to 38.">قصّة واسعة واحدة، أربع غسلات دنيم. للولد والبنات، من 30 لـ 38.</span></p>
     <a class="btn hero-btn" href="#shop" data-i18n data-ar="شوف المنتجات" data-en="Shop the pieces">شوف المنتجات</a>
   </div>
 </section>
@@ -506,6 +509,22 @@ select.fi{background-image:linear-gradient(45deg,transparent 49%,rgba(242,238,23
       <p class="sec-sub" data-i18n data-ar="كل الغسلات في مكان واحد. دوس على أي واحدة تشوف صورتها كاملة وتختار مقاسك." data-en="Every wash in one place. Tap one for the full shot, then pick your size.">Every wash in one place. Tap one for the full shot, then pick your size.</p>
     </div>
     <div class="grid">
+      <article class="card" data-wash="lightblue" data-ar="لايت بلو" data-en="Light Blue" data-alt="Wide-leg jeans in Light Blue, product shot" data-shots="g-lightblue-woman-front.webp|Woman, front;g-lightblue-woman-side.webp|Woman, side;g-lightblue-woman-back.webp|Woman, back;g-lightblue-man-front.webp|Man, front;g-lightblue-man-side.webp|Man, side;g-lightblue-man-back.webp|Man, back">
+        <button class="card-btn" type="button">
+          <span class="card-img">
+            <span class="card-flip">
+              <img class="card-front" src="g-lightblue-woman-front.webp" data-full="full-b70686e1.webp" alt="Wide-leg jeans in Light Blue, worn by a model" width="820" height="1025" loading="lazy" decoding="async">
+              <img class="card-back" src="card-c34a542d.webp" alt="Wide-leg jeans in Light Blue, back view" width="820" height="1025" loading="lazy" decoding="async">
+            </span>
+          </span>
+          <span class="card-meta">
+            <span class="card-top">
+              <span class="card-name" data-i18n data-ar="لايت بلو" data-en="Light Blue">Light Blue</span>
+            </span>
+            <span class="card-sub"><span class="card-en">LIGHT BLUE</span><span class="card-sep">·</span><span class="card-size">30 – 38</span></span>
+          </span>
+        </button>
+      </article>
       <article class="card" data-wash="washedblack" data-ar="أسود مغسول" data-en="Washed Black" data-alt="Wide-leg jeans in Washed Black, product shot" data-shots="g-washedblack-woman-front.webp|Woman, front;g-washedblack-woman-side.webp|Woman, side;g-washedblack-woman-back.webp|Woman, back;g-washedblack-man-front.webp|Man, front;g-washedblack-man-side.webp|Man, side;g-washedblack-man-back.webp|Man, back">
         <button class="card-btn" type="button">
           <span class="card-img">
@@ -551,70 +570,6 @@ select.fi{background-image:linear-gradient(45deg,transparent 49%,rgba(242,238,23
               <span class="card-name" data-i18n data-ar="كحلي غامق" data-en="Dark Navy">Dark Navy</span>
             </span>
             <span class="card-sub"><span class="card-en">DARK NAVY</span><span class="card-sep">·</span><span class="card-size">30 – 38</span></span>
-          </span>
-        </button>
-      </article>
-      <article class="card" data-wash="lightblue" data-ar="لايت بلو" data-en="Light Blue" data-alt="Wide-leg jeans in Light Blue, product shot" data-shots="g-lightblue-woman-front.webp|Woman, front;g-lightblue-woman-side.webp|Woman, side;g-lightblue-woman-back.webp|Woman, back;g-lightblue-man-front.webp|Man, front;g-lightblue-man-side.webp|Man, side;g-lightblue-man-back.webp|Man, back">
-        <button class="card-btn" type="button">
-          <span class="card-img">
-            <span class="card-flip">
-              <img class="card-front" src="g-lightblue-woman-front.webp" data-full="full-b70686e1.webp" alt="Wide-leg jeans in Light Blue, worn by a model" width="820" height="1025" loading="lazy" decoding="async">
-              <img class="card-back" src="card-c34a542d.webp" alt="Wide-leg jeans in Light Blue, back view" width="820" height="1025" loading="lazy" decoding="async">
-            </span>
-          </span>
-          <span class="card-meta">
-            <span class="card-top">
-              <span class="card-name" data-i18n data-ar="لايت بلو" data-en="Light Blue">Light Blue</span>
-            </span>
-            <span class="card-sub"><span class="card-en">LIGHT BLUE</span><span class="card-sep">·</span><span class="card-size">30 – 38</span></span>
-          </span>
-        </button>
-      </article>
-      <article class="card" data-wash="cottonkhaki" data-ar="قطن واسع كاكي" data-en="Cotton Wide Khaki" data-alt="Wide cotton trousers in khaki, product shot">
-        <button class="card-btn" type="button">
-          <span class="card-img">
-            <span class="card-flip">
-              <img class="card-front" src="card-14a42237.webp" data-full="full-14a42237.webp" alt="Wide cotton trousers in khaki, product shot" width="820" height="1025" loading="lazy" decoding="async">
-              <img class="card-back" src="card-f3e72937.webp" alt="Wide cotton trousers in khaki, back view" width="820" height="1025" loading="lazy" decoding="async">
-            </span>
-          </span>
-          <span class="card-meta">
-            <span class="card-top">
-              <span class="card-name" data-i18n data-ar="قطن واسع كاكي" data-en="Cotton Wide Khaki">Cotton Wide Khaki</span>
-            </span>
-            <span class="card-sub"><span class="card-en">COTTON WIDE KHAKI</span><span class="card-sep">·</span><span class="card-size">30 – 38</span></span>
-          </span>
-        </button>
-      </article>
-      <article class="card" data-wash="cottonbrown" data-ar="قطن واسع بني" data-en="Cotton Wide Brown" data-alt="Wide cotton trousers in brown, product shot">
-        <button class="card-btn" type="button">
-          <span class="card-img">
-            <span class="card-flip">
-              <img class="card-front" src="card-bf4b2022.webp" data-full="full-bf4b2022.webp" alt="Wide cotton trousers in brown, product shot" width="820" height="1025" loading="lazy" decoding="async">
-              <img class="card-back" src="card-3576d944.webp" alt="Wide cotton trousers in brown, back view" width="820" height="1025" loading="lazy" decoding="async">
-            </span>
-          </span>
-          <span class="card-meta">
-            <span class="card-top">
-              <span class="card-name" data-i18n data-ar="قطن واسع بني" data-en="Cotton Wide Brown">Cotton Wide Brown</span>
-            </span>
-            <span class="card-sub"><span class="card-en">COTTON WIDE BROWN</span><span class="card-sep">·</span><span class="card-size">30 – 38</span></span>
-          </span>
-        </button>
-      </article>
-      <article class="card" data-wash="cottonblack" data-ar="قطن واسع أسود" data-en="Cotton Wide Black" data-alt="Wide cotton trousers in black, product shot" data-shots="card-9f8b4734.webp|Back view">
-        <button class="card-btn" type="button">
-          <span class="card-img">
-            <span class="card-flip">
-              <img class="card-front" src="card-c16bf2cf.webp" data-full="full-c16bf2cf.webp" alt="Wide cotton trousers in black, product shot" width="820" height="1025" loading="lazy" decoding="async">
-              <img class="card-back" src="card-9f8b4734.webp" alt="Wide cotton trousers in black, back view" width="820" height="1025" loading="lazy" decoding="async">
-            </span>
-          </span>
-          <span class="card-meta">
-            <span class="card-top">
-              <span class="card-name" data-i18n data-ar="قطن واسع أسود" data-en="Cotton Wide Black">Cotton Wide Black</span>
-            </span>
-            <span class="card-sub"><span class="card-en">COTTON WIDE BLACK</span><span class="card-sep">·</span><span class="card-size">30 – 38</span></span>
           </span>
         </button>
       </article>
@@ -1173,7 +1128,7 @@ const FIT_T = {
     small: "أصغر مقاس عندنا 30، فهيقع فاضي شوية.",
     big: "أكبر مقاس عندنا 38.",
     yourSize: "مقاسك",
-    cap: "قطن واسع — نفس المقاس على الأربع غسلات",
+    cap: "نفس المقاس على الأربع غسلات",
     fine: "المقاسات اللي عندنا فعلاً: 30 · 32 · 34 · 36 · 38، والرقم ده بوصة الوسط (30 = 76 سم). الرسم توضيحي: العرض بيتبع المقاس والطول بيتبع طولك، ومش ضمان إنه يطلع مظبوط 100%. لو مش متأكد ابعتلنا على واتساب.",
     cta: "اطلب مقاس",
     ctaEnd: "على واتساب",
@@ -1192,7 +1147,7 @@ const FIT_T = {
     small: "30 is our smallest, so it will sit roomy.",
     big: "38 is our largest.",
     yourSize: "Your size",
-    cap: "Cotton wide — same size across the four washes",
+    cap: "Same size across the four washes",
     fine: "What we actually stock: 30 · 32 · 34 · 36 · 38, and the number is the waist in inches (30 = 76 cm). The drawing is a guide: width follows the size and height follows yours, and it is not a promise of a perfect fit. Unsure? Message us on WhatsApp.",
     cta: "Order size",
     ctaEnd: "on WhatsApp",
@@ -1232,7 +1187,7 @@ function buildFitShots() {
   const box = $("#fit-shots");
   if (!box || fitShotsBuilt) return;
   box.innerHTML = "";
-  $$('.card[data-wash^="cotton"]').forEach(function (card) {
+  $$("#shop .card").forEach(function (card) {
     const im = $(".card-front", card);
     if (!im) return;
     const fig = document.createElement("div");
